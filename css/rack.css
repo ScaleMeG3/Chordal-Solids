@@ -1,0 +1,379 @@
+/* ═══════════════════════════════════════════════════════════
+   CHORDAL SOLIDS — RACK CSS
+═══════════════════════════════════════════════════════════ */
+
+/* ── Rack area ── */
+#rack-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg-deep);
+}
+
+#rack-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 12px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(0,0,0,0.4);
+  flex-shrink: 0;
+}
+
+.rack-title {
+  font-family: var(--font-brand);
+  font-size: 9px;
+  color: var(--text-secondary);
+  letter-spacing: 3px;
+}
+
+.rack-toolbar-btns { display: flex; gap: 6px; }
+
+.rack-btn {
+  background: rgba(0,212,255,0.06);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-family: var(--font-ui);
+  font-size: 10px;
+  padding: 3px 10px;
+  letter-spacing: 1px;
+  border-radius: 2px;
+  transition: var(--transition);
+}
+
+.rack-btn:hover {
+  border-color: var(--neon-blue);
+  color: var(--neon-blue);
+  background: rgba(0,212,255,0.1);
+}
+
+/* ── Rack scroll area ── */
+#rack {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ── Device Frame ── */
+.device-frame {
+  background: var(--bg-device);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.device-frame:hover {
+  border-color: rgba(0,180,255,0.3);
+}
+
+.device-frame.selected {
+  border-color: var(--neon-blue);
+  box-shadow: 0 0 16px rgba(0,212,255,0.1);
+}
+
+/* Device title bar */
+.device-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  background: linear-gradient(90deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.3) 100%);
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+}
+
+.device-bar::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--dev-color, var(--neon-blue));
+  box-shadow: 0 0 8px var(--dev-color, var(--neon-blue));
+}
+
+.dev-name {
+  font-family: var(--font-brand);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: 2px;
+  flex: 1;
+}
+
+.dev-bar-btns {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: auto;
+}
+
+.dev-btn {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: var(--text-secondary);
+  font-size: 10px;
+  width: 20px;
+  height: 20px;
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.dev-btn:hover {
+  border-color: var(--neon-blue);
+  color: var(--neon-blue);
+  background: rgba(0,212,255,0.1);
+}
+
+/* Folded state */
+.device-frame.folded .device-body { display: none; }
+.device-frame.folded .device-bar .fold-icon { transform: rotate(-90deg); }
+
+/* Device body */
+.device-body {
+  background: var(--bg-device2);
+  padding: 10px;
+}
+
+/* ── Knob Component ── */
+.knob-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  cursor: ns-resize;
+  user-select: none;
+}
+
+.knob {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #1e2a4a, #0a1020);
+  border: 2px solid rgba(0,180,255,0.3);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.05);
+  transition: border-color 0.1s;
+}
+
+.knob.sm { width: 24px; height: 24px; }
+.knob.lg { width: 40px; height: 40px; }
+
+.knob:hover { border-color: rgba(0,212,255,0.6); }
+.knob.active { border-color: var(--neon-blue); box-shadow: 0 0 10px rgba(0,212,255,0.4), inset 0 1px 0 rgba(255,255,255,0.05); }
+
+.knob-pointer {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 8px;
+  background: var(--neon-blue);
+  border-radius: 1px;
+  transform-origin: bottom center;
+  box-shadow: 0 0 4px var(--neon-blue);
+}
+
+.knob.sm .knob-pointer { top: 3px; height: 6px; }
+.knob.lg .knob-pointer { top: 5px; height: 10px; }
+
+.knob-label {
+  font-size: 8px;
+  color: var(--text-secondary);
+  letter-spacing: 1px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.knob-value {
+  font-family: var(--font-brand);
+  font-size: 8px;
+  color: var(--neon-blue);
+  text-align: center;
+  min-height: 10px;
+}
+
+/* ── Fader Component ── */
+.fader-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.fader-track {
+  position: relative;
+  width: 12px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  cursor: ns-resize;
+}
+
+.fader-fill {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(0deg, var(--neon-blue), rgba(0,212,255,0.4));
+  border-radius: 1px;
+}
+
+.fader-thumb {
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  height: 14px;
+  background: linear-gradient(180deg, #2a3a5a 0%, #1a2840 100%);
+  border: 1px solid rgba(0,180,255,0.5);
+  border-radius: 2px;
+  cursor: ns-resize;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.6);
+}
+
+.fader-thumb::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 60%;
+  height: 1px;
+  background: rgba(0,212,255,0.5);
+}
+
+.fader-label {
+  font-size: 8px;
+  color: var(--text-secondary);
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+/* ── VU Meter ── */
+.vu-meter {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 1px;
+  width: 8px;
+}
+
+.vu-seg {
+  height: 3px;
+  border-radius: 1px;
+  background: var(--bg-input);
+  transition: background 0.05s;
+}
+
+.vu-seg.lit-green  { background: var(--led-green);  box-shadow: 0 0 3px var(--led-green); }
+.vu-seg.lit-yellow { background: var(--led-yellow); box-shadow: 0 0 3px var(--led-yellow); }
+.vu-seg.lit-red    { background: var(--led-red);    box-shadow: 0 0 3px var(--led-red); }
+
+/* ── Toggle Button ── */
+.toggle-btn {
+  background: rgba(0,0,0,0.4);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 9px;
+  padding: 3px 8px;
+  letter-spacing: 1px;
+  border-radius: 2px;
+  transition: var(--transition);
+  cursor: pointer;
+  font-family: var(--font-ui);
+}
+
+.toggle-btn.active {
+  background: rgba(0,212,255,0.15);
+  border-color: var(--neon-blue);
+  color: var(--neon-blue);
+  box-shadow: 0 0 8px rgba(0,212,255,0.2);
+}
+
+.toggle-btn:hover { border-color: var(--neon-blue); color: var(--neon-blue); }
+
+/* ── LED indicator ── */
+.led {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-dim);
+  box-shadow: none;
+  transition: background 0.05s, box-shadow 0.05s;
+}
+
+.led.green  { background: var(--led-green);  box-shadow: 0 0 6px var(--led-green); }
+.led.red    { background: var(--led-red);    box-shadow: 0 0 6px var(--led-red); }
+.led.yellow { background: var(--led-yellow); box-shadow: 0 0 6px var(--led-yellow); }
+.led.blue   { background: var(--led-blue);   box-shadow: 0 0 6px var(--led-blue); }
+
+/* ── Device section label ── */
+.dev-section {
+  font-size: 8px;
+  color: var(--text-secondary);
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 3px;
+}
+
+/* ── Device row layout helpers ── */
+.dev-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.dev-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+/* ── Generic device input ── */
+.dev-input {
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  padding: 3px 6px;
+  border-radius: 2px;
+  transition: border-color var(--transition);
+}
+
+.dev-input:focus { border-color: var(--neon-blue); }
+
+.dev-select {
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 10px;
+  padding: 2px 4px;
+  cursor: pointer;
+}
+
+.dev-select:focus { border-color: var(--neon-blue); }
+
+/* ── Separator ── */
+.dev-sep {
+  height: 1px;
+  background: var(--border);
+  margin: 8px 0;
+}

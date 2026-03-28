@@ -1,0 +1,215 @@
+/* ═══════════════════════════════════════════════════════════
+   CHORDAL SOLIDS — TRACK SEQUENCER CSS
+═══════════════════════════════════════════════════════════ */
+
+#sequencer-panel {
+  height: var(--seq-h);
+  min-height: 36px;
+  background: var(--bg-panel);
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  resize: vertical;
+  overflow: hidden;
+  transition: height 0.2s ease;
+}
+
+#sequencer-panel.collapsed {
+  height: 36px !important;
+}
+
+#seq-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 12px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(0,0,0,0.4);
+  flex-shrink: 0;
+  cursor: ns-resize;
+  user-select: none;
+}
+
+.seq-title {
+  font-family: var(--font-brand);
+  font-size: 9px;
+  color: var(--text-secondary);
+  letter-spacing: 3px;
+}
+
+#seq-header-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.seq-label {
+  font-size: 9px;
+  color: var(--text-secondary);
+  letter-spacing: 1px;
+}
+
+.seq-select {
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 10px;
+  padding: 2px 4px;
+  cursor: pointer;
+}
+
+.seq-btn {
+  background: rgba(0,0,0,0.4);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 9px;
+  padding: 3px 8px;
+  letter-spacing: 1px;
+  border-radius: 2px;
+  transition: var(--transition);
+  cursor: pointer;
+  font-family: var(--font-ui);
+}
+
+.seq-btn:hover { border-color: var(--neon-blue); color: var(--neon-blue); }
+
+#seq-body {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+/* ── Track list (left column) ── */
+#track-list {
+  width: 160px;
+  min-width: 160px;
+  flex-shrink: 0;
+  overflow-y: auto;
+  border-right: 1px solid var(--border);
+  background: var(--bg-deep);
+}
+
+/* leave 20px gap at top for ruler alignment */
+.track-list-header {
+  height: 20px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(0,0,0,0.4);
+}
+
+.track-header {
+  height: 32px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px;
+  border-bottom: 1px solid rgba(0,0,0,0.4);
+  cursor: pointer;
+  transition: var(--transition);
+  user-select: none;
+}
+
+.track-header:hover { background: rgba(0,212,255,0.05); }
+.track-header.selected { background: rgba(0,212,255,0.1); border-left: 2px solid var(--neon-blue); }
+
+.track-color-strip {
+  width: 3px;
+  height: 20px;
+  border-radius: 1px;
+  flex-shrink: 0;
+}
+
+.track-name-input {
+  flex: 1;
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 10px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.track-name-input:focus {
+  outline: none;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  padding: 0 3px;
+  cursor: text;
+}
+
+.track-header-btns {
+  display: flex;
+  gap: 2px;
+}
+
+.th-btn {
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  font-size: 9px;
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.th-btn:hover { color: var(--text-primary); }
+.th-btn.muted { color: var(--led-red); }
+.th-btn.solo  { color: var(--led-yellow); }
+
+/* ── Timeline area (right column) ── */
+#seq-timeline-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+#seq-ruler-canvas {
+  flex-shrink: 0;
+  display: block;
+  background: var(--bg-deep);
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+
+#seq-tracks-wrap {
+  flex: 1;
+  overflow: auto;
+  position: relative;
+}
+
+#seq-canvas {
+  display: block;
+  cursor: default;
+}
+
+/* Playhead */
+.seq-playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--neon-blue);
+  box-shadow: 0 0 6px var(--neon-blue);
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Loop region */
+.seq-loop-region {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: rgba(0,212,255,0.06);
+  border-left: 1px solid rgba(0,212,255,0.4);
+  border-right: 1px solid rgba(0,212,255,0.4);
+  pointer-events: none;
+  z-index: 5;
+}
